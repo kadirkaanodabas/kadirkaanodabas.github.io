@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadir Kaan Odabaş — Structural Engineering, METU</title>
+<meta name="description" content="M.Sc. student in Structural Engineering at METU, researching how site conditions affect the performance of seismically isolated structures.">
+<style>
+  :root{
+    --ink:#1b2430; --muted:#5b6675; --line:#e3e7ec; --bg:#ffffff; --soft:#f5f7f9;
+    --accent:#a6192e; --accent-soft:#f8e9eb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;font-size:16.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:6px 10px;border:1px solid var(--line)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  header.nav{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);
+             border-bottom:1px solid var(--line);z-index:10}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  header.nav .brand{font-weight:650;color:var(--ink);letter-spacing:.2px}
+  header.nav nav a{color:var(--muted);margin-left:22px;font-size:15px}
+  header.nav nav a:hover{color:var(--accent);text-decoration:none}
+
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .hero .grid{display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:center}
+  .avatar{width:180px;height:180px;border-radius:50%;overflow:hidden;background:var(--accent-soft);
+          display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:600;color:var(--accent)}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  h1{font-size:36px;line-height:1.2;margin:0 0 6px}
+  .role{color:var(--muted);font-size:18px;margin:0 0 14px}
+  .tagline{font-size:18px;margin:0 0 22px;max-width:620px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:8px 16px;border-radius:6px;border:1px solid var(--line);
+       color:var(--ink);font-size:14.5px;font-weight:500;background:#fff}
+  .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#8a1426;color:#fff}
+
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:24px;margin:0 0 20px}
+  h3{font-size:17px;margin:0 0 4px}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+
+  .two{display:grid;grid-template-columns:1.6fr 1fr;gap:40px}
+  .card{align-self:start;background:var(--soft);border-radius:10px;padding:20px 22px}
+  .card dl{margin:0}
+  .card dt{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:12px}
+  .card dt:first-child{margin-top:0}
+  .card dd{margin:2px 0 0}
+
+  ul.tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  ul.tags li{background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:14.5px}
+
+  .rq{border-left:4px solid var(--accent);background:var(--soft);padding:14px 18px;border-radius:0 8px 8px 0;
+      font-size:18px;font-style:italic;margin:18px 0 26px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 22px}
+  .step{border:1px solid var(--line);border-radius:10px;padding:16px}
+  .step .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+           text-align:center;font-size:14px;line-height:26px;margin-bottom:8px}
+  .formula{font-family:"Cambria Math",Georgia,serif;background:var(--soft);padding:10px 14px;border-radius:6px;display:inline-block}
+
+  .item{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:none}
+  .item .when{color:var(--muted);font-size:15px}
+
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .proj{border:1px solid var(--line);border-radius:10px;padding:18px}
+  .proj .kind{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin-bottom:4px}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skills ul{margin:6px 0 0;padding-left:18px}
+
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:8px 0}
+  .timeline .d{color:var(--muted);font-size:15px}
+
+  footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+  @media (max-width:760px){
+    header.nav nav{display:none}
+    .hero .grid{grid-template-columns:1fr;text-align:left}
+    .avatar{width:130px;height:130px;font-size:42px}
+    h1{font-size:30px}
+    .two,.steps,.projects,.skills{grid-template-columns:1fr}
+    .item,.timeline li{grid-template-columns:1fr;gap:2px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Kadir Kaan Odabaş</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap grid">
+      <div class="avatar">
+        <!-- Put your photo next to this file as photo.jpg; initials show until then -->
+        <img src="photo.jpg" alt="Kadir Kaan Odabaş" onerror="this.parentNode.textContent='KO'">
+      </div>
+      <div>
+        <h1>Kadir Kaan Odabaş</h1>
+        <p class="role">M.Sc. Student, Structural Engineering · Middle East Technical University (METU)</p>
+        <p class="tagline">Researching how site conditions affect the performance of seismically isolated structures — and when isolation stops paying off on soft soil.</p>
+        <div class="links">
+          <a class="btn primary" href="cv.pdf">Download CV (PDF)</a>
+          <a class="btn" href="https://orcid.org/0009-0004-9601-7639" target="_blank" rel="noopener">ORCID</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=fz9KzKwAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="btn" href="https://www.linkedin.com/in/kadir-kaan-odaba%C5%9F-b59669104" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap two">
+      <div>
+        <h2>About</h2>
+        <p>I am a civil engineer and an M.Sc. student in the Structural Mechanics Division of the Department of Civil Engineering at METU, working under the supervision of <strong>Prof. Dr. Uğurhan Akyüz</strong>.</p>
+        <p>I graduated from Yıldız Technical University in 2015 and in 2016 founded <strong>YEP Mühendislik Mimarlık</strong>, a structural design office in Ankara. Since then I have designed reinforced concrete and steel buildings, delivering 40+ projects with a focus on <strong>seismically isolated</strong> hospitals and residential buildings.</p>
+        <p>My graduate research grows directly out of that practice: in design offices, isolation is often treated as equally effective on every site. My thesis tests that assumption by quantifying how the predominant site period changes isolation efficiency.</p>
+      </div>
+      <aside class="card">
+        <dl>
+          <dt>Affiliation</dt><dd>Dept. of Civil Engineering, METU, Ankara</dd>
+          <dt>Supervisor</dt><dd>Prof. Dr. Uğurhan Akyüz</dd>
+          <dt>Program</dt><dd>M.Sc. in Civil Engineering (Structural), 2025 – present</dd>
+          <dt>E-mail</dt><dd><a href="mailto:kaan.odabas@metu.edu.tr">kaan.odabas@metu.edu.tr</a></dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+      <h3>The Effect of Site Conditions on the Performance of Seismically Isolated Structures</h3>
+      <p class="muted">M.Sc. thesis (in progress) · expected 2028</p>
+      <p>Seismic isolation works by lengthening the period of a building so that it moves away from the frequencies that carry most of the earthquake's energy. On stiff sites this works well. On soft sites, however, the ground itself shakes with long periods, and the gap between the site period and the isolated period narrows. How much efficiency is lost, and where the limit lies, has not been quantified systematically using the site-specific data that designers actually work with.</p>
+      <div class="rq">Research question: How does the predominant site period affect isolation efficiency?</div>
+
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Real sites</h3><p class="muted">Three real sites with different predominant periods, each with a site-specific spectrum and ground-motion records.</p></div>
+        <div class="step"><span class="n">2</span><h3>One building, two systems</h3><p class="muted">A reduced model of a real hospital project, analysed both fixed-base and isolated with friction pendulum (FPS) bearings.</p></div>
+        <div class="step"><span class="n">3</span><h3>Nonlinear time history</h3><p class="muted">NLTH analyses in ETABS comparing base shear, floor acceleration and interstory drift.</p></div>
+      </div>
+
+      <p>Isolation efficiency is measured for each response quantity as</p>
+      <p><span class="formula">η = 1 − (demand<sub>isolated</sub> / demand<sub>fixed-base</sub>)</span></p>
+      <p>and related to the ratio of site period to isolated period (T<sub>g</sub> / T<sub>iso</sub>). The expected outcome is a practical threshold that tells designers when soft soil calls for a different isolation strategy or ground improvement, with particular attention to floor accelerations, which govern whether a hospital stays functional after an earthquake.</p>
+
+      <h3 style="margin-top:26px">Research interests</h3>
+      <ul class="tags" style="margin-top:10px">
+        <li>Seismic isolation</li>
+        <li>Site effects &amp; site-specific spectra</li>
+        <li>Nonlinear time history analysis</li>
+        <li>Performance-based seismic design</li>
+        <li>Hospitals &amp; critical facilities</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience &amp; Education</h2>
+      <div class="item">
+        <div class="when">2016 – present</div>
+        <div><h3>Founder &amp; Structural Design Engineer</h3><p class="muted">YEP Mühendislik Mimarlık, Ankara</p><p>40+ structural design projects for reinforced concrete and steel buildings, including seismically isolated hospitals and residential buildings.</p></div>
+      </div>
+      <div class="item">
+        <div class="when">2015 – 2017</div>
+        <div><h3>Site Engineer</h3><p class="muted">ONS İncek Residence construction, Ankara</p></div>
+      </div>
+      <div class="item">
+        <div class="when">2025 – present</div>
+        <div><h3>M.Sc. in Civil Engineering (Structural)</h3><p class="muted">Middle East Technical University, Ankara</p></div>
+      </div>
+      <div class="item">
+        <div class="when">2015</div>
+        <div><h3>B.Sc. in Civil Engineering</h3><p class="muted">Yıldız Technical University, İstanbul</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <h2>Selected Projects</h2>
+      <div class="projects">
+        <div class="proj"><div class="kind">Seismic isolation</div><h3>Hospitals</h3></div>
+        <div class="proj"><div class="kind">Seismic isolation</div><h3>Residential buildings</h3></div>
+        <div class="proj"><div class="kind">Reinforced concrete</div><h3>RC buildings</h3></div>
+        <div class="proj"><div class="kind">Steel</div><h3>Steel structures</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>Software</h3><ul><li>ETABS, SAP2000, SAFE</li><li>PERFORM-3D</li><li>IDEA StatiCa</li><li>Tekla Structures</li></ul></div>
+        <div><h3>Methods &amp; codes</h3><ul><li>Nonlinear time history analysis</li><li>Seismic isolation design</li><li>Turkish Building Earthquake Code (TBDY 2018)</li></ul></div>
+        <div><h3>Languages</h3><ul><li>Turkish (native)</li><li>English (B2)</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATES -->
+  <section id="updates">
+    <div class="wrap">
+      <h2>Updates</h2>
+      <ul class="timeline">
+        <li><span class="d">Dec 2026</span><span>Presented my thesis research plan at the CE 520 Graduate Seminar, METU.</span></li>
+        <li><span class="d">Fall 2025</span><span>Started the M.Sc. program in Structural Engineering at METU.</span></li>
+        <li><span class="d">Next</span><span>Thesis analyses begin in Spring 2027; defense planned for Spring 2028.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Kadir Kaan Odabaş · Last updated: December 2026</div>
+</footer>
+</body>
+</html>
